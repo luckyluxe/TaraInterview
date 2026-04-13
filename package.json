@@ -1,20 +1,22 @@
 {
   "name": "asana-test-suite",
   "version": "1.0.0",
-  "description": "Data-driven Playwright test suite",
+  "description": "BDD Cucumber + Playwright test suite with Page Object Model",
   "main": "index.js",
   "scripts": {
-    "test": "playwright test",
-    "test:headed": "playwright test --headed",
-    "test:debug": "playwright test --debug"
+    "test": "cucumber-js",
+    "test:headed": "HEADLESS=false cucumber-js",
+    "test:debug": "cucumber-js --format progress-bar --dry-run"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@cucumber/cucumber": "^12.8.0",
     "@playwright/test": "^1.40.0",
     "@types/node": "^20.0.0",
+    "ts-node": "^10.9.2",
     "typescript": "^5.0.0"
   }
 }
