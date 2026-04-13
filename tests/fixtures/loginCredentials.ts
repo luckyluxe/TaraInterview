@@ -1,7 +1,7 @@
-/**
- * Login credentials for the Demo App
- * Updated: 12/2/24
- */
+import dotenv from 'dotenv';
+import path from 'path';
+
+dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 export interface LoginCredentials {
   url: string;
@@ -10,9 +10,13 @@ export interface LoginCredentials {
 }
 
 const loginCredentials: LoginCredentials = {
-  url: 'https://animated-gingersnap-8cf7f2.netlify.app/',
-  email: 'admin',
-  password: 'password123',
+  url: process.env.APP_URL || '',
+  email: process.env.APP_USERNAME || '',
+  password: process.env.APP_PASSWORD || '',
 };
+
+if (!loginCredentials.url || !loginCredentials.email || !loginCredentials.password) {
+  throw new Error('Missing required environment variables. Copy .env.example to .env and fill in your credentials.');
+}
 
 export default loginCredentials;
